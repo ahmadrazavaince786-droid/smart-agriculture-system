@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: agrismart-farm-office
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: >-
+      python -c "from ledger_store import initialize; initialize()" &&
+      python manage.py migrate --noinput &&
+      gunicorn farm_wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 3 --timeout 120
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true

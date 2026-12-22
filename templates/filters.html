@@ -1,0 +1,9 @@
+<section><h2>Find entries</h2><form method="get">
+<div class="cards">
+<label>Search<input type="search" name="q" value="{{filters.q}}" placeholder="{% if section == 'billing' %}Farmer or billing month{% elif section == 'directory' %}Farmer or village{% else %}Farmer, field, category or note{% endif %}"></label>
+{% if section != 'directory' %}
+<label>Farmer<select name="farmer"><option value="">All farmers</option>{% for pk,name in farmer_options %}<option value="{{pk}}" {% if filters.farmer == pk %}selected{% endif %}>{{name}}</option>{% endfor %}</select></label>
+{% if section != 'billing' %}<label>Crop<select name="crop"><option value="">All crops</option>{% for crop in filter_crops %}<option {% if filters.crop == crop %}selected{% endif %}>{{crop}}</option>{% endfor %}</select></label>{% endif %}
+<label>{% if section == 'billing' %}Billing month{% else %}Transaction month{% endif %}<input type="month" name="month" value="{{filters.month}}"></label>
+{% endif %}</div><button>Apply filters</button> <a href="/{{section}}/">Clear</a>
+</form></section>

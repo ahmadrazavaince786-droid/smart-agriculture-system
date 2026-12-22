@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+farm-ledger.sqlite3*
+.env*
+*.txt
+!requirements.txt
+*.sqlite*
+AgriSmart-hosting.zip
