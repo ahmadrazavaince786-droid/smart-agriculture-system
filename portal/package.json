@@ -1,0 +1,7 @@
+{
+  "name": "agrismart-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "vite build", "dev": "vite"},
+  "dependencies": {"@supabase/supabase-js": "^2.57.0", "vite": "^7.3.0"}
+}

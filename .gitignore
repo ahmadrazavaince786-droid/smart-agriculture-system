@@ -6,3 +6,6 @@ farm-ledger.sqlite3*
 !requirements.txt
 *.sqlite*
 AgriSmart-hosting.zip
+node_modules/
+dist/
+.netlify/

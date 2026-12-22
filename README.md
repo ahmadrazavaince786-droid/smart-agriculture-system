@@ -1,6 +1,16 @@
 # AgriSmart Farm Office
 
-## Always-on hosting with Supabase
+## Phone dashboard on Netlify and Supabase
+
+The Netlify app lives in `portal/`. Supabase Auth handles email sign-in and PostgreSQL row policies separate each farmer’s ledger. The Django app below is a separate local version with its own accounts and machine learning tools.
+
+1. In the intended Supabase project, use SQL Editor to run `supabase/migrations/001_farm_portal.sql` once. Confirm that the four farm tables have row level security enabled.
+2. Enable email and password authentication in Supabase. In Netlify import this GitHub repository. The root netlify.toml sets the base to portal, runs npm run build and publishes dist.
+3. Before deploying, set two Netlify build variables. Use the Supabase project URL without a trailing slash for `VITE_SUPABASE_URL` and the publishable key beginning with `sb_publishable_` for `VITE_SUPABASE_PUBLISHABLE_KEY`. Browser variables are public. Keep all server keys and database passwords out of this frontend.
+4. Set the final Netlify HTTPS URL as the Site URL and allowed callback in Supabase Authentication → URL Configuration. Share the root URL with farmers. They register with email, confirm it, then sign in from a phone.
+5. For existing farmers, verify ownership before linking or importing historical records. The new ledger starts empty. The local SQLite database stays on the original computer.
+
+## Separate Django deployment
 
 This is a Django/Python application. Netlify does not run this persistent Django/Gunicorn service directly. Use Render for the Python web service and Supabase for PostgreSQL.
 
