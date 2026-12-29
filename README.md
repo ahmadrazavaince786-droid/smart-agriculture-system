@@ -4,11 +4,19 @@
 
 The Netlify app lives in `portal/`. Supabase Auth handles email sign-in and PostgreSQL row policies separate each farmer’s ledger. The Django app below is a separate local version with its own accounts and machine learning tools.
 
-1. In the intended Supabase project, use SQL Editor to run `supabase/migrations/001_farm_portal.sql` once. Confirm that the four farm tables have row level security enabled.
+1. Run `supabase/migrations/001_farm_portal.sql` once on a new project, then run `supabase/migrations/002_varieties_bills.sql`. Existing installations with the four farm tables need only the second script. Confirm that all four tables have row level security enabled.
 2. Enable email and password authentication in Supabase. In Netlify import this GitHub repository. The root netlify.toml sets the base to portal, runs npm run build and publishes dist.
 3. Before deploying, set two Netlify build variables. Use the Supabase project URL without a trailing slash for `VITE_SUPABASE_URL` and the publishable key beginning with `sb_publishable_` for `VITE_SUPABASE_PUBLISHABLE_KEY`. Browser variables are public. Keep all server keys and database passwords out of this frontend.
 4. Set the final Netlify HTTPS URL as the Site URL and allowed callback in Supabase Authentication → URL Configuration. Share the root URL with farmers. They register with email, confirm it, then sign in from a phone.
 5. For existing farmers, verify ownership before linking or importing historical records. The new ledger starts empty. The local SQLite database stays on the original computer.
+
+### Crop accounts in the portal
+
+After migrations 001 and 002, apply `supabase/migrations/003_farm_acres.sql` in Supabase SQL Editor. Registration collects total farm acres and the portal initializes the profile on first sign-in. Existing farmers can use Edit farm acres on the dashboard. The limit covers overlapping plantings through harvest day. A blank harvest date keeps the land occupied. The first limit can flag older overages without deleting plantings.
+
+Enter a planting for each variety and its own acres. Blank varieties appear as Unspecified. Each monthly electricity bill defaults to a split by acres among plantings overlapping that month, including older bills. The split is recalculated when acreage or dates change. Assign the full bill to a planting for a fixed allocation, or choose Keep separate for expenses already entered manually. A bill with no eligible planting remains unassigned. Avoid entering the same cost twice.
+
+Net equals sales less recorded expenses including allocated electricity. The Model tab estimates whole-season net for a growing planting with KNN regression. It averages net per acre from the three closest earlier sold harvests with expenses for the same crop, then multiplies by current acres. Distance uses the log acreage ratio and a one-point penalty for a different variety. This estimate is separate from recorded totals.
 
 ## Separate Django deployment
 

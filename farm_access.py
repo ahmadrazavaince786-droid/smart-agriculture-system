@@ -39,14 +39,14 @@ class Signup(Login):
     name = forms.CharField(label="Farmer name", max_length=100)
     village = forms.CharField(required=False, max_length=120)
     acres = forms.DecimalField(required=False, label="Total farm acres",min_value=0.01,max_digits=10,decimal_places=2)
-    password = forms.CharField(label="Choose a password (at least 12 characters)",widget=forms.PasswordInput,strip=False,min_length=12,max_length=256)
+    password = forms.CharField(label="Choose a password (at least 8 characters)",widget=forms.PasswordInput,strip=False,min_length=8,max_length=256)
     field_order = ["name","village","acres","username","password"]
 
 
 class Setup(Login):
     code = forms.CharField(label="One-time setup code",widget=forms.PasswordInput,max_length=128)
-    password = forms.CharField(label="Choose a password (12 or more characters)",widget=forms.PasswordInput,
-                               strip=False,min_length=12,max_length=256)
+    password = forms.CharField(label="Choose a password (8 or more characters)",widget=forms.PasswordInput,
+                               strip=False,min_length=8,max_length=256)
     confirm = forms.CharField(label="Confirm password",widget=forms.PasswordInput,strip=False,max_length=256)
     field_order = ["username","code","password","confirm"]
 

@@ -1,9 +1,17 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AgriSmart · Farm office</title><link rel="stylesheet" href="/style.css">
+<title>AgriSmart · Farm office</title><link rel="stylesheet" href="./style.css">
 </head><body>
 <header><strong>AgriSmart</strong><nav id="nav"></nav></header>
-<main><p role="status" id="message"></p><div id="page">Opening your farm…</div></main>
+<main><p role="status" id="message"></p><div id="page">
+<section class="auth" id="file-help" hidden>
+<h2>Open AgriSmart</h2>
+<p>Double-click <b>Start AgriSmart.cmd</b> in this folder to launch the portal. Keep the server window open while you work.</p>
+<a href="http://127.0.0.1:5173/">Open the running portal</a>
+</section>
+<noscript>Enable JavaScript to use the farm portal.</noscript>
+</div></main>
 <dialog><form id="editor"></form><p role="alert"></p></dialog>
-<script type="module" src="/main.js"></script></body></html>
+<script src="./public/startup.js"></script>
+<script type="module" src="./main.js"></script></body></html>

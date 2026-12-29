@@ -21,8 +21,8 @@ def main():
         if not farmer:
             parser.error("Unknown farmer ID.")
         print("Activating:",farmer["name"],farmer["village"])
-        password=getpass.getpass("New password (12 or more characters): ")
-        if len(password)<12 or password!=getpass.getpass("Confirm password: "):
+        password=getpass.getpass("New password (8 or more characters): ")
+        if len(password)<8 or password!=getpass.getpass("Confirm password: "):
             parser.error("Check the password length and confirmation.")
         form=Login({"username":args.username,"password":password})
         if not form.is_valid():

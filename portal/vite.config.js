@@ -8,5 +8,13 @@ export default defineConfig(({mode}) => {
   if(process.env.NETLIFY && (!env.VITE_SUPABASE_PUBLISHABLE_KEY || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(env.VITE_SUPABASE_URL||''))){
     throw new Error('Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY in Netlify before deployment.')
   }
-  return {}
+  return {
+    plugins: [{
+      name: 'portal-startup',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: html => html.replace('./public/startup.js', '/startup.js')
+      }
+    }]
+  }
 })

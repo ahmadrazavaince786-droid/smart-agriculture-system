@@ -16,6 +16,23 @@ dialog::backdrop{background:#102b2480}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
 .card{margin:0}.card b{display:block;font-size:23px;overflow-wrap:anywhere}
 .scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td strong{font:600 16px system-ui;font-variant-numeric:tabular-nums}
+.gain{color:#146342}
+.expense-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:6px 18px;align-items:start}
+.expense-list summary,.empty-category,.charge{display:flex;align-items:center;gap:8px;padding:10px;overflow-wrap:anywhere}
+.expense-list b{margin-left:auto;font-variant-numeric:tabular-nums}
+.expense-total{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:16px;padding:12px 16px;background:#153e34;color:white;border-radius:8px;font-weight:600}
+.expense-total b{margin-left:auto;font-size:1.2rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.expense-list summary{cursor:pointer;background:#eff5ed;border-radius:8px}
+.expense-list summary::before{content:'+';font-weight:bold;color:#185642}
+.expense-list details[open] summary::before{content:'−'}
+.empty-category{padding-left:28px;color:#5b7168;border-bottom:1px solid #e2e8df}
+.charge{font-size:14px;border-bottom:1px solid #e2e8df}
+.charge small{display:block;color:#526d61}
+fieldset{min-width:0;border:0;padding:0;margin:0 0 15px}
+dialog{max-height:88dvh;overflow:auto}
+dialog p{font-size:14px;line-height:1.4}
+.amount-preview{padding:10px 12px;border-radius:8px;background:#eff5ed;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 td,th{text-align:left;border-bottom:1px solid #e2e8df;padding:10px;font-variant-numeric:tabular-nums}
 th{background:#eff5ed;font-size:14px}td button{margin:2px;padding:7px 10px}
 [role=alert],.loss{color:#a93626}#message:not(:empty){padding:12px;background:#fff0ce}
